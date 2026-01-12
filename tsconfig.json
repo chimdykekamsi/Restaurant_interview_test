@@ -1,0 +1,44 @@
+{
+  "compilerOptions": {
+    /* === File Layout === */
+    "rootDir": "src",
+    "outDir": "dist",
+    /* === Environment === */
+    "target": "ES2022",
+    "module": "CommonJS",
+    "moduleResolution": "node",
+    "types": [
+      "node",
+      "jest"
+    ],
+    /* === Outputs === */
+    "sourceMap": true,
+    "declaration": true,
+    "declarationMap": true,
+    /* === Type Safety === */
+    "strict": true,
+    "noImplicitAny": true,
+    "noImplicitThis": true,
+    "noUncheckedIndexedAccess": true,
+    "exactOptionalPropertyTypes": true,
+    "isolatedModules": true,
+    "skipLibCheck": true,
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    /* === Base Path / Aliases === */
+    "baseUrl": "./src",
+    "paths": {
+      "@/*": [
+        "*"
+      ]
+    }
+  },
+  "include": [
+    "src/**/*.ts",
+    "src/**/*.d.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "dist"
+  ]
+}
