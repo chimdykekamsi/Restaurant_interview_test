@@ -56,10 +56,12 @@ Reservations are modeled as **time ranges** (`startTime`, `endTime`), not single
 Overlap detection uses the rule:
 
 ```
+
 newStart < existingEnd
 AND
 newEnd > existingStart
-```
+
+````
 
 This ensures accurate conflict detection.
 
@@ -211,18 +213,21 @@ Tests are written using **Jest + Supertest** and run outside Docker.
 
 ---
 
-## 🚀 Setup Instructions (Docker)
+## 🚀 Quick Start
 
-### Prerequisites
+### 1. Clone Repository & Switch to Master Branch
 
-* Docker
-* Docker Compose
+```bash
+git clone https://github.com/chimdykekamsi/Restaurant_interview_test.git
+cd Restaurant_interview_test
+git checkout master
+````
 
 ---
 
-### Environment Variables
+### 2. Create Environment File
 
-Create a `.env` file:
+Create a `.env` file in the project root:
 
 ```env
 NODE_ENV=development
@@ -234,10 +239,10 @@ REDIS_URL=redis://redis:6379
 
 ---
 
-### Start the Application
+### 3. Start Application With Docker
 
 ```bash
-docker-compose up --build
+docker compose up --build
 ```
 
 This will start:
@@ -250,7 +255,17 @@ Prisma migrations are applied automatically on startup.
 
 ---
 
-### Run Tests (Outside Docker)
+### 4. Start Outbox Worker (Separate Terminal)
+
+```bash
+npm run outbox
+```
+
+The outbox worker handles asynchronous side effects safely.
+
+---
+
+### 5. Run Tests (Outside Docker)
 
 ```bash
 npm install
@@ -259,7 +274,7 @@ npm run test
 
 ---
 
-## 🔮 What I’d Improve With More Time
+## 🔮 Improvements for Production
 
 * Exponential backoff & dead-letter handling for outbox
 * Idempotent webhook handling
